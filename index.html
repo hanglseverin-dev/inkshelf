@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkshelf – Notizen von Hand, Schule im Griff</title>
+<meta name="description" content="Inkshelf: handschriftliche Notizen, Notizbücher und Schulplaner für Windows. Handwritten notes, notebooks and a school planner for Windows.">
+<meta property="og:title" content="Inkshelf">
+<meta property="og:description" content="Handschriftliche Notizen, Notizbücher und Schulplaner für Windows.">
+<meta property="og:image" content="https://hanglseverin-dev.github.io/inkshelf/media/write.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f7a6b'/%3E%3Crect x='7' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3Crect x='14' y='10' width='5' height='15' rx='1.5' fill='%23fff' opacity='.85'/%3E%3Crect x='21' y='6' width='4' height='19' rx='1.5' fill='%23fff' opacity='.7'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2f4f5;--surface:#fff;--surface-2:#eef1f3;--fg:#16202a;--muted:#5d6975;--line:#e1e6ea;--accent:#0f7a6b;--accent-2:#13917f;--accent-fg:#fff;--accent-soft:#dbf1ec;--glow:rgba(19,145,127,.22);
+--shadow:0 2px 4px rgba(16,28,40,.05),0 12px 32px -6px rgba(16,28,40,.18),0 40px 80px -24px rgba(16,28,40,.28);
+--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;--display:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#111518;--surface:#191e22;--surface-2:#21272c;--fg:#e8ecee;--muted:#95a0a9;--line:#283036;--accent:#43c7b1;--accent-2:#5fd6c1;--accent-fg:#04241f;--accent-soft:#12332e;--glow:rgba(67,199,177,.18);
+--shadow:0 2px 4px rgba(0,0,0,.3),0 14px 36px -6px rgba(0,0,0,.55),0 40px 80px -24px rgba(0,0,0,.6);color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px) saturate(1.4);background:color-mix(in srgb,var(--bg) 76%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:660 20px var(--display);letter-spacing:-.01em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav .sp{flex:1}
+.lang{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 13px;font:650 13px var(--font);cursor:pointer}
+.lang:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-fg);text-decoration:none;font:660 17px var(--font);padding:15px 28px;border-radius:14px;box-shadow:0 10px 28px -8px color-mix(in srgb,var(--accent) 75%,transparent);transition:transform .18s,background .18s,box-shadow .18s}
+.btn:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 16px 34px -8px color-mix(in srgb,var(--accent) 75%,transparent)}
+.btn.sm{padding:9px 18px;font-size:14px;border-radius:11px;box-shadow:none}
+.btn svg{width:21px;height:21px}
+.hero{position:relative;text-align:center;padding:76px 0 24px}
+.hero:before{content:"";position:absolute;left:50%;top:-80px;width:1100px;height:720px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none;z-index:-1}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--accent-soft);color:var(--accent);font:650 13px var(--font);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{font:700 clamp(38px,7vw,72px)/1.04 var(--display);letter-spacing:-.03em;margin:0 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-2) 60%,#3fb6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:660px;margin:0 auto 32px;color:var(--muted);font-size:clamp(17px,2.2vw,21px)}
+.meta{margin-top:16px;color:var(--muted);font-size:14px}
+.stage{position:relative;margin:56px auto 0;max-width:980px}
+.stage:after{content:"";position:absolute;inset:8% -4% -6%;background:radial-gradient(closest-side,var(--glow),transparent);z-index:-1;filter:blur(30px)}
+.win{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.win .bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.win .bar b{margin-left:10px;font:600 12px var(--font);color:var(--muted)}
+.win video{display:block;width:100%;height:auto;background:var(--surface-2)}
+section{padding:84px 0}
+h2{font:680 clamp(28px,4.4vw,44px)/1.12 var(--display);letter-spacing:-.025em;margin:0 0 12px}
+.center{text-align:center}
+.sub{color:var(--muted);max-width:640px;margin:0 auto 12px;font-size:18px}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding:56px 0}
+.row.flip{grid-template-columns:1fr 1.25fr}
+.row.flip .win{order:2}
+.row h3{font:680 clamp(24px,3.2vw,34px)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.row p{margin:0 0 18px;color:var(--muted);font-size:17px}
+.row ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.row li:before{content:"";flex:none;margin-top:6px;width:18px;height:18px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.5' fill='none' stroke='%230f7a6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+@media(prefers-color-scheme:dark){.row li:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.5' fill='none' stroke='%2343c7b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.chips span{padding:9px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;counter-reset:s;margin-top:40px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 1px 1px rgba(16,28,40,.04),0 4px 14px rgba(16,28,40,.06)}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 17px var(--font);margin-bottom:14px}
+.step h3{margin:0 0 6px;font:660 19px var(--display)}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.dl{position:relative;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:64px 24px;box-shadow:var(--shadow);overflow:hidden}
+.dl:before{content:"";position:absolute;left:50%;top:-40%;width:900px;height:600px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.dl>*{position:relative}
+.dl p{color:var(--muted);max-width:560px;margin:0 auto 28px;font-size:17px}
+.dl code{display:block;margin:24px auto 0;max-width:660px;word-break:break-all;font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted)}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14px;text-align:center}
+footer a{margin:0 10px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.row,.row.flip{grid-template-columns:1fr;gap:28px;padding:36px 0}.row.flip .win{order:0}section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><rect x="7" y="7" width="5" height="18" rx="1.5" fill="#fff"/><rect x="14" y="10" width="5" height="15" rx="1.5" fill="#fff" opacity=".85"/><rect x="21" y="6" width="4" height="19" rx="1.5" fill="#fff" opacity=".7"/></svg>Inkshelf</a>
+  <span class="sp"></span>
+  <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+  <a class="btn sm" href="https://github.com/hanglseverin-dev/inkshelf/releases/latest" data-i="dl">Herunterladen</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="pill"><i></i><span data-i="pill">Neu: Version 3.3.1 für Windows</span></div>
+  <h1><span data-i="h1a">Schreib von Hand.</span><br><em data-i="h1b">Behalte alles im Regal.</em></h1>
+  <p class="lead" data-i="lead">Inkshelf ist die Notiz-App für alle, die gern mit dem Stift denken: Notizbücher im Regal, Papier zum Schreiben und alles, was in der Schule anfällt, gleich daneben.</p>
+  <a class="btn" href="https://github.com/hanglseverin-dev/inkshelf/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dlwin">Für Windows herunterladen</span></a>
+  <div class="meta" data-i="meta">Version 3.3.1 · Windows 10/11 · 101 MB</div>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><b>Inkshelf</b></div>
+    <video muted loop playsinline preload="metadata" poster="media/write.jpg" aria-label="Inkshelf beim Schreiben"><source src="media/write.mp4" type="video/mp4"></video></div></div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="center rv"><h2 data-i="f_h">Alles, was ein Notizbuch braucht</h2><p class="sub" data-i="f_sub">Die Videos sind Aufnahmen aus der echten App.</p></div>
+
+  <div class="row rv"><div class="win"><div class="bar"><i></i><i></i><i></i><b data-i="lib_t">Bibliothek</b></div>
+    <video muted loop playsinline preload="metadata" poster="media/library.jpg"><source src="media/library.mp4" type="video/mp4"></video></div>
+    <div><h3 data-i="lib_h">Dein Regal voller Notizbücher</h3><p data-i="lib_p">Jedes Fach bekommt ein eigenes Notizbuch mit eigener Farbe und eigenem Papier. Die Suche findet Titel und Inhalt.</p>
+      <ul><li data-i="lib_1">Ordner, Favoriten und Papierkorb</li><li data-i="lib_2">Suche über alle Notizbücher</li><li data-i="lib_3">Hell oder dunkel, passend zur Jahreszeit</li></ul></div></div>
+
+  <div class="row flip rv"><div class="win"><div class="bar"><i></i><i></i><i></i><b data-i="tt_t">Stundenplan</b></div>
+    <video muted loop playsinline preload="metadata" poster="media/timetable.jpg"><source src="media/timetable.mp4" type="video/mp4"></video></div>
+    <div><h3 data-i="tt_h">Ein Stundenplan, der mitdenkt</h3><p data-i="tt_p">Dein Wochenplan mit den echten Lektionszeiten, auch ohne Login mit WebUntis. Was ausfällt, siehst du sofort.</p>
+      <ul><li data-i="tt_1">Ausfälle rot und durchgestrichen</li><li data-i="tt_2">Geänderte Lektionen deutlich markiert</li><li data-i="tt_3">Fächer und Gruppen ausblenden</li></ul></div></div>
+
+  <div class="row rv"><div class="win"><div class="bar"><i></i><i></i><i></i><b data-i="sc_t">Schule</b></div>
+    <video muted loop playsinline preload="metadata" poster="media/school.jpg"><source src="media/school.mp4" type="video/mp4"></video></div>
+    <div><h3 data-i="sc_h">Hausaufgaben, Noten, Prüfungen</h3><p data-i="sc_p">Alles, was die Schule von dir will, an einem Ort: abhaken, Schnitt ausrechnen, Termine im Blick behalten.</p>
+      <ul><li data-i="sc_1">Hausaufgaben mit Frist und Wichtigkeit</li><li data-i="sc_2">Notenschnitt pro Fach und Semester</li><li data-i="sc_3">Prüfungen und Kalender-Export</li></ul></div></div>
+
+  <div class="chips rv"><span data-i="c1">PDF importieren &amp; beschriften</span><span data-i="c2">Viele Stifte, Radierer, Lasso</span><span data-i="c3">Lernkarten</span><span data-i="c4">Deine Daten bleiben auf deinem PC</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="center rv"><h2 data-i="s_h">In einer Minute startklar</h2><p class="sub" data-i="s_sub">Kein Konto nötig.</p></div>
+  <div class="steps rv">
+    <div class="step"><h3 data-i="s1h">Herunterladen</h3><p data-i="s1p">Auf «Herunterladen» tippen und die Datei Inkshelf-Setup speichern.</p></div>
+    <div class="step"><h3 data-i="s2h">Installieren</h3><p data-i="s2p">Datei starten. Meldet Windows «Computer geschützt», wähle «Weitere Informationen», dann «Trotzdem ausführen». Der Installer ist noch nicht signiert.</p></div>
+    <div class="step"><h3 data-i="s3h">Schreiben</h3><p data-i="s3p">Inkshelf öffnen, Notizbuch anlegen, Stift nehmen. Fertig.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="dl rv">
+  <h2 data-i="d_h">Bereit?</h2>
+  <p data-i="d_p">Inkshelf für Windows 10/11, 64 Bit. Du lädst direkt von GitHub.</p>
+  <a class="btn" href="https://github.com/hanglseverin-dev/inkshelf/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dlwin2">Für Windows herunterladen</span></a>
+  <code>SHA-256 (3.3.1): 3341922acaa15bd655ae657a0ef23400382670f2e905c08d177d0089971871bb</code>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div>© Severin Hangl, Winterthur · <span data-i="foot">Notiz-App für Windows</span></div>
+  <div style="margin-top:8px"><a href="https://github.com/hanglseverin-dev/inkshelf/issues" data-i="issues">Fehler melden</a><a href="https://github.com/hanglseverin-dev/inkshelf">GitHub</a></div>
+</div></footer>
+
+<script>
+const D={de:{dl:'Herunterladen',pill:'Neu: Version 3.3.1 für Windows',dlwin:'Für Windows herunterladen',dlwin2:'Für Windows herunterladen',h1a:'Schreib von Hand.',h1b:'Behalte alles im Regal.',lead:'Inkshelf ist die Notiz-App für alle, die gern mit dem Stift denken: Notizbücher im Regal, Papier zum Schreiben und alles, was in der Schule anfällt, gleich daneben.',meta:'Version 3.3.1 · Windows 10/11 · 101 MB',f_h:'Alles, was ein Notizbuch braucht',f_sub:'Die Videos sind Aufnahmen aus der echten App.',lib_t:'Bibliothek',lib_h:'Dein Regal voller Notizbücher',lib_p:'Jedes Fach bekommt ein eigenes Notizbuch mit eigener Farbe und eigenem Papier. Die Suche findet Titel und Inhalt.',lib_1:'Ordner, Favoriten und Papierkorb',lib_2:'Suche über alle Notizbücher',lib_3:'Hell oder dunkel, passend zur Jahreszeit',tt_t:'Stundenplan',tt_h:'Ein Stundenplan, der mitdenkt',tt_p:'Dein Wochenplan mit den echten Lektionszeiten, auch ohne Login mit WebUntis. Was ausfällt, siehst du sofort.',tt_1:'Ausfälle rot und durchgestrichen',tt_2:'Geänderte Lektionen deutlich markiert',tt_3:'Fächer und Gruppen ausblenden',sc_t:'Schule',sc_h:'Hausaufgaben, Noten, Prüfungen',sc_p:'Alles, was die Schule von dir will, an einem Ort: abhaken, Schnitt ausrechnen, Termine im Blick behalten.',sc_1:'Hausaufgaben mit Frist und Wichtigkeit',sc_2:'Notenschnitt pro Fach und Semester',sc_3:'Prüfungen und Kalender-Export',c1:'PDF importieren & beschriften',c2:'Viele Stifte, Radierer, Lasso',c3:'Lernkarten',c4:'Deine Daten bleiben auf deinem PC',s_h:'In einer Minute startklar',s_sub:'Kein Konto nötig.',s1h:'Herunterladen',s1p:'Auf «Herunterladen» tippen und die Datei Inkshelf-Setup speichern.',s2h:'Installieren',s2p:'Datei starten. Meldet Windows «Computer geschützt», wähle «Weitere Informationen», dann «Trotzdem ausführen». Der Installer ist noch nicht signiert.',s3h:'Schreiben',s3p:'Inkshelf öffnen, Notizbuch anlegen, Stift nehmen. Fertig.',d_h:'Bereit?',d_p:'Inkshelf für Windows 10/11, 64 Bit. Du lädst direkt von GitHub.',foot:'Notiz-App für Windows',issues:'Fehler melden'},
+en:{dl:'Download',pill:'New: version 3.3.1 for Windows',dlwin:'Download for Windows',dlwin2:'Download for Windows',h1a:'Write by hand.',h1b:'Keep it all on the shelf.',lead:'Inkshelf is the note app for people who think best with a pen: notebooks on a shelf, paper to write on, and everything school needs right next to it.',meta:'Version 3.3.1 · Windows 10/11 · 101 MB',f_h:'Everything a notebook needs',f_sub:'The videos are recordings of the real app.',lib_t:'Library',lib_h:'Your shelf full of notebooks',lib_p:'Every subject gets its own notebook with its own colour and paper. Search finds titles and content.',lib_1:'Folders, favourites and trash',lib_2:'Search across all notebooks',lib_3:'Light or dark, matching the season',tt_t:'Timetable',tt_h:'A timetable that thinks along',tt_p:'Your week with the real lesson times, with WebUntis even without a login. You see at once what is cancelled.',tt_1:'Cancelled lessons red and struck through',tt_2:'Changed lessons clearly marked',tt_3:'Hide subjects and groups',sc_t:'School',sc_h:'Homework, grades, exams',sc_p:'Everything school wants from you in one place: tick things off, work out your average, keep dates in view.',sc_1:'Homework with due date and priority',sc_2:'Grade average per subject and term',sc_3:'Exams and calendar export',c1:'Import & annotate PDFs',c2:'Many pens, eraser, lasso',c3:'Flashcards',c4:'Your data stays on your PC',s_h:'Ready in a minute',s_sub:'No account needed.',s1h:'Download',s1p:'Tap “Download” and save the Inkshelf-Setup file.',s2h:'Install',s2p:'Run the file. If Windows says “Windows protected your PC”, choose “More info”, then “Run anyway”. The installer is not signed yet.',s3h:'Write',s3p:'Open Inkshelf, create a notebook, pick up the pen. Done.',d_h:'Ready?',d_p:'Inkshelf for Windows 10/11, 64-bit. You download straight from GitHub.',foot:'Note app for Windows',issues:'Report a bug'}};
+let L=(navigator.language||'de').toLowerCase().startsWith('de')?'de':'en';
+function apply(){document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(e=>{const v=D[L][e.dataset.i];if(v!=null)e.textContent=v});document.getElementById('lang').textContent=L==='de'?'EN':'DE'}
+document.getElementById('lang').onclick=()=>{L=L==='de'?'en':'de';apply()};
+apply();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vids=[...document.querySelectorAll('video')];
+if(reduce)vids.forEach(v=>v.controls=true);
+else{const vo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.2});vids.forEach(v=>vo.observe(v))}
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>ro.observe(e));
+</script>
+</body>
+</html>
